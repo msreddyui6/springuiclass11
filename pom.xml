@@ -9,11 +9,12 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.capmtrainings</groupId>
-	<artifactId>dbboot</artifactId>
+	<artifactId>btpolingoodata</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>war</packaging>
-	<name>dbboot</name>
-	<description/>
+	<name>btpolingoodata</name>
+	<description> developing java project using olingo data source and spring boot framework.
+	</description>
 	<url/>
 	<licenses>
 		<license/>
