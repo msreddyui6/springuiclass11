@@ -1,33 +1,67 @@
 package com.capmtrainings.dbboot.entities;
 
+import org.apache.olingo.odata2.api.annotation.edm.EdmEntitySet;
+import org.apache.olingo.odata2.api.annotation.edm.EdmEntityType;
+import org.apache.olingo.odata2.api.annotation.edm.EdmKey;
+import org.apache.olingo.odata2.api.annotation.edm.EdmNavigationProperty;
+import org.apache.olingo.odata2.api.annotation.edm.EdmNavigationProperty.Multiplicity;
+import org.apache.olingo.odata2.api.annotation.edm.EdmProperty;
 import org.hibernate.annotations.GenericGenerator;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 
 @Entity
+@EdmEntitySet
+@EdmEntityType
 public class Address {
     @Id
      @GeneratedValue(generator = "system-uuid")
    @GenericGenerator(name = "system-uuid", strategy = "org.hibernate.id.UUIDGenerator")
    @Column(nullable = false,name = "ID")
+   @EdmKey
+    @EdmProperty
     private String addressId;
     @Column(name = "TYPE")
+    @EdmProperty
     private String addressType;
     @Column(name = "STREET")
+    @EdmProperty    
     private String street;
     @Column(name = "CITY")
+    @EdmProperty
     private String city;
     @Column(name = "COUNTRY")
+    @EdmProperty
     private String country;
     @Column(name = "REGION")
+    @EdmProperty    
     private String region;
+    @ManyToOne
+@JoinColumn(name = "vendor_id", referencedColumnName = "id")
+@EdmNavigationProperty(
+        toType = Vendor.class,
+        toMultiplicity = Multiplicity.ONE)
+        public Vendor vendor;
     
 public Address() {
         // default constructor
     }
+
+    public Vendor getVendor() {
+        return vendor;
+    }
+
+    public void setVendor(Vendor vendor) {
+        this.vendor = vendor;
+    }
+
+    
+
 
 
     public Address(String addressId, String addressType, String street, String city, String country, String region) {

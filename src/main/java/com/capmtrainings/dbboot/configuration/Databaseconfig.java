@@ -1,43 +1,37 @@
 package com.capmtrainings.dbboot.configuration;
 
-import java.util.Arrays;
-import java.util.List;
-
-import jakarta.persistence.EntityManagerFactory;
+import javax.persistence.EntityManagerFactory;
 import javax.sql.DataSource;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cloud.config.java.AbstractCloudConfig;
-import org.springframework.cloud.service.relational.DataSourceConfig;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
+
 import com.capmtrainings.dbboot.entities.*;
-
-
 
 @Configuration
 //@Profile({"local", "cf-test", "cf-dev", "cf-prod"})
-public class Databaseconfig extends AbstractCloudConfig {
+public class Databaseconfig {
 
     Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    @Value("${vcap.services.mysql.credentials.username}")
+    @Value("${vcap.services.postgresql.credentials.username:postgres}")
     private String username;
 
-    @Value("${vcap.services.mysql.credentials.password}")
+    @Value("${vcap.services.postgresql.credentials.password:password}")
     private String password;
 
-    @Value("${vcap.services.mysql.credentials.hostname}")
+    @Value("${vcap.services.postgresql.credentials.hostname:localhost}")
     private String hostname;
 
-    @Value("${vcap.services.mysql.credentials.port}")
+    @Value("${vcap.services.postgresql.credentials.port:5432}")
     private String port;
 
-    @Value("${vcap.services.mysql.credentials.dbname}")
+    @Value("${vcap.services.postgresql.credentials.dbname:testdb}")
     private String dbname;
 
     /**
@@ -46,23 +40,19 @@ public class Databaseconfig extends AbstractCloudConfig {
      */
     @Bean
     public DataSource dataSource() {
-
-        List<String> dataSourceNames = Arrays.asList(
-                "BasicDbcpPooledDataSourceCreator",
-                "TomcatJdbcPooledDataSourceCreator",
-                "HikariCpPooledDataSourceCreator",
-                "TomcatDbcpPooledDataSourceCreator"
-        );
-
-        DataSourceConfig dbConfig = new DataSourceConfig(dataSourceNames);
-
-        DataSource dataSource = connectionFactory().dataSource(dbConfig);
+        org.springframework.boot.jdbc.DataSourceBuilder<?> dataSourceBuilder = 
+            org.springframework.boot.jdbc.DataSourceBuilder.create();
+        
+        dataSourceBuilder.driverClassName("org.postgresql.Driver");
+        dataSourceBuilder.url("jdbc:postgresql://" + hostname + ":" + port + "/" + dbname);
+        dataSourceBuilder.username(username);
+        dataSourceBuilder.password(password);
 
         logger.info("Detected Host: " + hostname);
         logger.info("Detected Port: " + port);
         logger.info("Detected DB: " + dbname);
 
-        return dataSource;
+        return dataSourceBuilder.build();
     }
 
     /**

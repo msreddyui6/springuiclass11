@@ -1,0 +1,17 @@
+not allow that login. The same root error appears multiple times in the stack trace through EclipseLink and Spring JPA.
+
+What is happening step by step:
+
+Spring Boot starts the application context.
+It tries to create your addressController.
+addressController depends on addressService.
+addressService depends on addressDB / IAddressPersistence.
+IAddressPersistence is a Spring Data JPA repository.
+To create that repository, Spring needs JPA metadata from jpaMappingContext.
+JPA tries to connect to PostgreSQL.
+PostgreSQL rejects the login for user postgres.
+Because database login fails, JPA fails.
+Because JPA fails, repository creation fails.
+Because repository creation fails, service creation fails.
+Because service creation fails, controller creation fails.
+Finally, Spring shows:

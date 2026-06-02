@@ -5,54 +5,73 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import org.apache.olingo.odata2.api.annotation.edm.EdmEntitySet;
+import org.apache.olingo.odata2.api.annotation.edm.EdmEntityType;
+import org.apache.olingo.odata2.api.annotation.edm.EdmKey;
+import org.apache.olingo.odata2.api.annotation.edm.EdmNavigationProperty;
+import org.apache.olingo.odata2.api.annotation.edm.EdmProperty;
+import org.apache.olingo.odata2.api.annotation.edm.EdmNavigationProperty.Multiplicity;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
 
 @Component
 @Scope("prototype")
 @Entity
 @Table(name = "VENDOR")
+@EdmEntitySet
+@EdmEntityType
 public class Vendor {
      @Id
      @Column(nullable = false,name = "ID")
      @GeneratedValue(generator = "system-uuid")
    @GenericGenerator(name = "system-uuid", strategy = "org.hibernate.id.UUIDGenerator")
+   @EdmKey
+   @EdmProperty
     private String code;
     @Column(nullable = false,name = "COMPANY_NAME")
+    @EdmProperty
     private String companyName;
     @Column(name = "CONTACT_PERSON")
-
+    @EdmProperty
     private String contactPerson;
     @Column(name = "FIRST_NAME")
+    @EdmProperty
     private String firstName;
     @Column(name = "LAST_NAME")
+    @EdmProperty
     private String lastName;
     @Column(name = "WEBSITE")
+    @EdmProperty
     private String website;
     
      @Column(name = "EMAIL")
+    @EdmProperty        
     private String email;
     @Column(name = "STATUS")
+    @EdmProperty
     private Integer status;
         @Column(name = "REG_DATE")
+    @EdmProperty    
     private Date regDate;
     
     @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinColumn(name = "vendor", referencedColumnName = "ID")
+    @EdmNavigationProperty(toType = Address.class, toMultiplicity = Multiplicity.MANY)
     @JsonProperty("address")
+    @EdmProperty
     private List<Address> addresses = new ArrayList<>();
 
     // default constructor
