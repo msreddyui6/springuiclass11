@@ -56,12 +56,17 @@ public class MyODataProcessor extends DataSourceProcessor {
         final List<Object> data = new ArrayList<Object>();
 
         try {
-            data.addAll((List<?>) retrieveData(
+            @SuppressWarnings("unchecked")
+            final List<?> retrieved = (List<?>) retrieveData(
                     uriInfo.getStartEntitySet(),
                     uriInfo.getKeyPredicates(),
                     uriInfo.getFunctionImport(),
                     mapFunctionParameters(uriInfo.getFunctionImportParameters()),
-                    uriInfo.getNavigationSegments()));
+                    uriInfo.getNavigationSegments());
+
+            if (retrieved != null) {
+                data.addAll((List<Object>) retrieved);
+            }
         } catch (final ODataNotFoundException e) {
             data.clear();
         }
@@ -90,12 +95,17 @@ public class MyODataProcessor extends DataSourceProcessor {
         final List<Object> data = new ArrayList<Object>();
 
         try {
-            data.addAll((List<?>) retrieveData(
+            @SuppressWarnings("unchecked")
+            final List<?> retrieved = (List<?>) retrieveData(
                     uriInfo.getStartEntitySet(),
                     uriInfo.getKeyPredicates(),
                     uriInfo.getFunctionImport(),
                     mapFunctionParameters(uriInfo.getFunctionImportParameters()),
-                    uriInfo.getNavigationSegments()));
+                    uriInfo.getNavigationSegments());
+
+            if (retrieved != null) {
+                data.addAll((List<Object>) retrieved);
+            }
         } catch (final ODataNotFoundException e) {
             data.clear();
         }
@@ -365,13 +375,30 @@ public class MyODataProcessor extends DataSourceProcessor {
         final Map<String, Object> typeMap =
                 new HashMap<String, Object>();
 
-        for (final String propertyName : type.getPropertyNames()) {
+        if (type == null) {
+            return typeMap;
+        }
+
+        final java.util.List<String> propertyNames = type.getPropertyNames();
+
+        if (propertyNames == null || propertyNames.isEmpty()) {
+            return typeMap;
+        }
+
+        for (final String propertyName : propertyNames) {
             final EdmProperty property =
                     (EdmProperty) type.getProperty(propertyName);
 
-            typeMap.put(
-                    propertyName,
-                    valueAccess.getPropertyValue(data, property));
+            Object value = null;
+
+            try {
+                value = valueAccess.getPropertyValue(data, property);
+            } catch (Exception e) {
+                // Defensive: if property access fails, set null and continue
+                value = null;
+            }
+
+            typeMap.put(propertyName, value);
         }
 
         return typeMap;

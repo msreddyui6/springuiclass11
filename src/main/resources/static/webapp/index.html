@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script
+        id="sap-ui-bootstrap"
+        src="https://ui5.sap.com/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_fiori_3_dark"
+        data-sap-ui-libs="sap.m,sap.ui.core,sap.ui.layout,sap.f,sap.ui.table"
+        data-sap-ui-resourceroots='{"donald":"./"}'
+        data-sap-ui-async="true"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-preload="async">
+    </script>
+
+    <script>
+        sap.ui.getCore().attachInit(function () {
+            sap.ui.xmlview({
+                id: "idMain",
+                viewName: "donald.view.Main"
+            }).placeAt("content");
+        });
+    </script>
+</head>
+
+<body class="sapUiBody">
+    <div id="content"></div>
+</body>
+</html>

@@ -28,7 +28,28 @@ public class VendorODataAgent implements ODataInterface {
     public Object getEntity(Map<String, ?> keys) {
 
         // TODO Auto-generated method stub
-        return vendorDB.findById((String) keys.get("Id")).orElse(null);
+        if (keys == null || keys.isEmpty()) {
+            return null;
+        }
+
+        Object id = null;
+        if (keys.containsKey("Id")) {
+            id = keys.get("Id");
+        } else if (keys.containsKey("id")) {
+            id = keys.get("id");
+        } else if (keys.containsKey("code")) {
+            id = keys.get("code");
+        } else if (keys.containsKey("Code")) {
+            id = keys.get("Code");
+        } else {
+            id = keys.values().iterator().next();
+        }
+
+        if (id == null) {
+            return null;
+        }
+
+        return vendorDB.findById(String.valueOf(id)).orElse(null);
         //throw new UnsupportedOperationException(
           //      "Unimplemented method 'getEntity'");
     }
@@ -79,7 +100,20 @@ public List<?> getRelatedEntity(
     public void deleteEntity(Map<String, ?> keys) {
 
         // TODO Auto-generated method stub
-        vendorDB.deleteById((String) keys.get("Id"));
+        if (keys == null || keys.isEmpty()) {
+            return;
+        }
+
+        Object id = keys.containsKey("Id") ? keys.get("Id") :
+                (keys.containsKey("id") ? keys.get("id") :
+                        (keys.containsKey("code") ? keys.get("code") :
+                                keys.values().iterator().next()));
+
+        if (id == null) {
+            return;
+        }
+
+        vendorDB.deleteById(String.valueOf(id));
         //throw new UnsupportedOperationException(
            //     "Unimplemented method 'deleteEntity'");
     }

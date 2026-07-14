@@ -33,6 +33,31 @@ public class VendorController {
         return myVendorSrv.getAllVendors();
     }
 
+    @PostMapping("/vendor/seed")
+    public List<Vendor> seedVendors() {
+        List<Vendor> created = new java.util.ArrayList<>();
+
+        System.out.println("[VendorController] seeding vendors via /vendor/seed");
+
+        for (int i = 1; i <= 10; i++) {
+            Vendor v = new Vendor();
+            v.setCode(null);
+            v.setCompanyName("Seed Company " + i);
+            v.setContactPerson("Seed Contact " + i);
+            v.setFirstName("SeedFirst" + i);
+            v.setLastName("SeedLast" + i);
+            v.setWebsite("seed" + i + ".example.com");
+            v.setEmail("seed" + i + "@example.com");
+            v.setStatus(1);
+
+            Vendor saved = myVendorSrv.createVendor(v);
+            System.out.println("[VendorController] saved vendor id=" + saved.getCode());
+            created.add(saved);
+        }
+
+        return created;
+    }
+
     @PostMapping("/vendor")
     public Vendor createVendor(@RequestBody Vendor myVendor) {
         System.out.println("Received vendor: " + myVendor);

@@ -27,12 +27,10 @@ import org.apache.olingo.odata2.api.exception.ODataNotImplementedException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
-import org.springframework.stereotype.Component;
 
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Component
 public class MyODataAnnotationDs implements MyODataSource {
 
     private static final AnnotationHelper ANNOTATION_HELPER =
@@ -142,8 +140,12 @@ public class MyODataAnnotationDs implements MyODataSource {
             EdmEntitySet entitySet)
             throws EdmException {
 
+        // The Spring beans are registered with the entity class
+        // fully-qualified name plus the 'ODataAgent' suffix
+        // (e.g. com.capmtrainings.dbboot.entities.VendorODataAgent).
+        // Build the expected bean name accordingly.
         return this.getEntitySetBeanFullClassName(entitySet)
-                + "Agent";
+                + "ODataAgent";
     }
 
     private ODataInterface getODataInterfaceByName(

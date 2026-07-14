@@ -1,0 +1,37 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"  xmlns:f="sap.ui.layout.form" xmlns="sap.m" controllerName="donald.controller.Main">
+ <f:SimpleForm id="idSimpleForm" title="Supplier Data" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" columnsL="1" columnsM="1">
+ <f:content>
+ <Label text="code" />
+ <Input value="{local>/data/code}" />
+ <Label text="Company Name" />
+ <Input value="{local>/data/companyName}" />
+ <Label text="contactPerson" />
+ <Input value="{local>/data/contactPerson}" />
+ <Label text="First Name" />        
+    <HBox>
+        <Input value="{local>/data/firstName}" />
+        <Input value="{local>/data/lastName}" />
+    </HBox>
+    <Label text="Email" />
+    <Input value="{local>/data/email}" />
+    <Label text="Website" />
+    <Input value="{local>/data/website}" />
+    <Label text="Status" />
+    <Input value="{local>/data/status}" />
+  <Label text="Reg Date" />
+    <DatePicker value="{local>/data/regDate}" />
+ </f:content>
+ </f:SimpleForm>
+  
+                    <Button text="Create data" press="onCreateData" icon="sap-icon://supplier" />
+                    <List items="{/d/results}">
+                        <items>
+                            <ObjectListItem icon="sap-icon://supplier"
+                                title="{companyName}"
+                                intro="{= ${firstName} + ' ' + ${lastName} }"
+                                number="{email}"
+                                numberUnit="{website}" />
+                        </items>
+                    </List>
+         
+</mvc:View>

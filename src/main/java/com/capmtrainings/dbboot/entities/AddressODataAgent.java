@@ -30,7 +30,26 @@ public class AddressODataAgent implements ODataInterface {
     public Object getEntity(Map<String, ?> keys) {
 
         // TODO Auto-generated method stub
-        return addressDB.findById((String) keys.get("AddressId")).get();
+        if (keys == null || keys.isEmpty()) {
+            return null;
+        }
+
+        Object id = null;
+        if (keys.containsKey("AddressId")) {
+            id = keys.get("AddressId");
+        } else if (keys.containsKey("addressId")) {
+            id = keys.get("addressId");
+        } else if (keys.containsKey("Addressid")) {
+            id = keys.get("Addressid");
+        } else {
+            id = keys.values().iterator().next();
+        }
+
+        if (id == null) {
+            return null;
+        }
+
+        return addressDB.findById(String.valueOf(id)).orElse(null);
 
         // throw new UnsupportedOperationException(
         // "Unimplemented method 'getEntity'");
@@ -60,7 +79,19 @@ public class AddressODataAgent implements ODataInterface {
     public void deleteEntity(Map<String, ?> keys) {
 
         // TODO Auto-generated method stub
-        addressDB.findById((String) keys.get("AddressId"));
+        if (keys == null || keys.isEmpty()) {
+            return;
+        }
+
+        Object id = keys.containsKey("AddressId") ? keys.get("AddressId") :
+                (keys.containsKey("addressId") ? keys.get("addressId") :
+                        keys.values().iterator().next());
+
+        if (id == null) {
+            return;
+        }
+
+        addressDB.deleteById(String.valueOf(id));
 
         // throw new UnsupportedOperationException(
         // "Unimplemented method 'deleteEntity'");

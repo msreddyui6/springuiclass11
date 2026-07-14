@@ -12,9 +12,7 @@ import org.apache.olingo.odata2.api.annotation.edm.EdmNavigationProperty;
 import org.apache.olingo.odata2.api.annotation.edm.EdmProperty;
 import org.apache.olingo.odata2.api.annotation.edm.EdmNavigationProperty.Multiplicity;
 import org.hibernate.annotations.GenericGenerator;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Component;
-
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import javax.persistence.CascadeType;
@@ -27,8 +25,6 @@ import javax.persistence.JoinColumn;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
-@Component
-@Scope("prototype")
 @Entity
 @Table(name = "VENDOR")
 @EdmEntitySet
@@ -65,13 +61,13 @@ public class Vendor {
     private Integer status;
         @Column(name = "REG_DATE")
     @EdmProperty    
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss", timezone = "UTC")
     private Date regDate;
     
     @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinColumn(name = "vendor", referencedColumnName = "ID")
     @EdmNavigationProperty(toType = Address.class, toMultiplicity = Multiplicity.MANY)
     @JsonProperty("address")
-    @EdmProperty
     private List<Address> addresses = new ArrayList<>();
 
     // default constructor
@@ -167,11 +163,5 @@ public class Vendor {
     public void setAddresses(List<Address> addresses) {
         this.addresses = addresses;
     }
-
-    public void setCode(Object code2) {
-        
-        throw new UnsupportedOperationException("Unimplemented method 'setCode'");
-    }
-
 
 }
